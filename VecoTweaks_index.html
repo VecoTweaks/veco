@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="Veco Tweaks – Windows-Optimierungen für Gaming, Leistung, Netzwerk, Datenschutz und mehr.">
+  <link rel="icon" href="VecoBlitz.ico">
+  <title>Veco Tweaks — Dein Windows. Dein Setup.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#070b16;--panel:#0d1425;--panel2:#101b31;--line:rgba(160,184,255,.14);--text:#f4f7ff;--muted:#9aa8c2;--blue:#55b7ff;--violet:#8b6cff;--mint:#6ce4d0;--max:1120px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 50% -18%,rgba(55,106,210,.25),transparent 48%),radial-gradient(ellipse at 88% 40%,rgba(124,76,230,.10),transparent 34%),var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    .shell{width:min(var(--max),calc(100% - 44px));margin:auto}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;font:700 21px 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+    .brand img{width:38px;height:38px;object-fit:contain;border-radius:12px;background:#fff;padding:3px}
+    .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--blue),var(--violet));font:700 22px 'Space Grotesk';color:#06101e;box-shadow:0 0 28px rgba(85,183,255,.24)}
+    nav{display:flex;align-items:center;gap:28px;color:#b9c5db;font-size:13px;font-weight:700}
+    nav a:hover,.social-link:hover{color:#fff}
+    .nav-download{padding:10px 16px;border:1px solid rgba(85,183,255,.42);border-radius:11px;color:#d9f2ff;background:rgba(85,183,255,.08)}
+    .hero{position:relative;text-align:center;padding:100px 0 78px;overflow:hidden}
+    .hero:before{content:"";position:absolute;z-index:-1;width:540px;height:360px;left:50%;top:48px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(60,138,255,.19),rgba(117,87,255,.09) 40%,transparent 72%);filter:blur(16px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(108,228,208,.25);border-radius:99px;background:rgba(108,228,208,.06);color:#9df2e4;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+    h1{max-width:850px;margin:23px auto 16px;font:700 clamp(42px,7vw,76px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-.065em}
+    h1 .glow{background:linear-gradient(95deg,#f7fbff 5%,#8bd5ff 48%,#a995ff 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:665px;margin:0 auto;color:var(--muted);font-size:clamp(15px,2vw,18px)}
+    .hero-actions{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:35px}
+    .download{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 26px;border:0;border-radius:14px;color:#06101d;background:linear-gradient(105deg,#76d7ff,#8ca4ff 56%,#b49aff);font-weight:800;font-size:15px;box-shadow:0 12px 40px rgba(82,153,255,.25),inset 0 1px rgba(255,255,255,.7);transition:transform .18s,filter .18s;cursor:pointer}
+    .download:hover{transform:translateY(-3px);filter:brightness(1.08)}
+    .download:active{transform:translateY(0)}
+    .download svg{width:19px;height:19px}
+    .subnote{width:100%;margin-top:0;color:#7786a2;font-size:12px}
+    .hero-meta{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;margin-top:30px;color:#8796b1;font-size:12px}
+    .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+    .hero-meta b{color:#d9e7fb;font-weight:700}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+    section{padding:74px 0}
+    .section-head{text-align:center;margin:0 auto 34px;max-width:640px}
+    .kicker{color:#78cfff;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h2{margin:10px 0 10px;font:700 clamp(28px,4vw,40px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.045em}
+    .section-head p{margin:0;color:var(--muted);font-size:15px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .feature{position:relative;min-height:188px;padding:22px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(18,30,53,.88),rgba(10,17,31,.92));overflow:hidden;transition:transform .2s,border-color .2s}
+    .feature:hover{transform:translateY(-4px);border-color:rgba(85,183,255,.38)}
+    .feature:after{content:"";position:absolute;right:-42px;top:-55px;width:145px;height:145px;background:radial-gradient(circle,rgba(91,140,255,.15),transparent 68%);pointer-events:none}
+    .icon{display:grid;place-items:center;width:39px;height:39px;border:1px solid rgba(112,175,255,.2);border-radius:12px;background:rgba(85,183,255,.08);color:#8ed8ff}
+    .icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .feature h3{margin:17px 0 6px;font:700 17px 'Space Grotesk',sans-serif}
+    .feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+    .notice{display:flex;gap:12px;align-items:flex-start;max-width:850px;margin:28px auto 0;padding:16px 18px;border:1px solid rgba(255,197,105,.17);border-radius:13px;background:rgba(255,197,105,.045);color:#c6b99f;font-size:12px}
+    .notice strong{color:#f3d9a8}
+    .notice svg{flex:0 0 18px;margin-top:1px;color:#f2c77f}
+    .bottom-cta{padding:54px 24px;text-align:center;border:1px solid rgba(122,157,255,.2);border-radius:22px;background:radial-gradient(ellipse at top,rgba(68,125,236,.17),transparent 58%),linear-gradient(145deg,#101b32,#0b1222)}
+    .bottom-cta p{max-width:580px;margin:0 auto 24px;color:var(--muted);font-size:14px}
+    footer{padding:48px 0 26px}
+    .footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;padding-bottom:30px}
+    .footer-copy{max-width:360px;color:var(--muted);font-size:13px;margin:12px 0 0}
+    .social-area h3{margin:0 0 13px;font:700 13px 'Space Grotesk';color:#dce7fa}
+    .socials{display:flex;gap:10px;flex-wrap:wrap}
+    .social-link{display:flex;flex-direction:column;gap:2px;min-width:120px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);font-size:12px;font-weight:700;transition:border-color .15s,background .15s}
+    .social-link:hover{border-color:rgba(85,183,255,.5);background:rgba(85,183,255,.06)}
+    .social-link small{font-size:11px;color:#8493ad;font-weight:500}
+    .copyright{display:flex;justify-content:space-between;gap:14px;padding-top:20px;border-top:1px solid var(--line);color:#66758f;font-size:11px}
+    .copyright a{color:#92a4c2}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:16px}.footer-top{flex-direction:column}}
+    @media(max-width:560px){.shell{width:min(100% - 30px,var(--max))}header{height:70px}nav a:not(.nav-download){display:none}.hero{padding:78px 0 62px}h1{font-size:46px}.grid{grid-template-columns:1fr}section{padding:58px 0}.feature{min-height:unset}.copyright{flex-direction:column}.download{width:min(100%,330px)}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top" aria-label="Veco Tweaks Startseite">
+        <img src="VecoBlitz.ico" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span class="brand-mark" style="display:none">V</span>
+        <span>veco<span style="color:#83cfff">.</span></span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#features">Features</a>
+        <a href="#socials">Socials</a>
+        <a class="nav-download" href="VecoTweaks.zip" download>Download</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow"><i class="pulse"></i> Windows Tweaks & Optimierung</div>
+        <h1>Dein Windows.<br><span class="glow">Dein Setup.</span></h1>
+        <p class="lead">Mit Veco Tweaks passt du Windows an deine Bedürfnisse an – von Gaming und Leistung bis Netzwerk, Datenschutz und System-Einstellungen.</p>
+        <div class="hero-actions">
+          <a class="download" href="VecoTweaks.zip" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            DOWNLOAD APP
+          </a>
+          <p class="subnote">Kostenloser Download · Windows-App · ZIP-Datei</p>
+        </div>
+        <div class="hero-meta">
+          <span>✦ <b>Gaming-Tools</b></span>
+          <span>✦ <b>Windows-Optionen</b></span>
+          <span>✦ <b>Einzeln anpassbar</b></span>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section id="features">
+        <div class="section-head">
+          <div class="kicker">Was steckt drin?</div>
+          <h2>Deine Tweaks. Deine Kontrolle.</h2>
+          <p>Eine Übersicht der Bereiche, die du in Veco Tweaks findest.</p>
+        </div>
+        <div class="grid">
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 18V6m0 12h16M8 15l3-4 3 2 5-7"/></svg></div>
+            <h3>FPS & Gaming</h3>
+            <p>Gaming-Modus, Hintergrundaufnahme, Mauseingabe und ausgewählte FPS- und Spieleinstellungen anpassen.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></div>
+            <h3>Windows-Leistung</h3>
+            <p>Autostart, Animationen, Hintergrund-Apps und ausgewählte Windows-Leistungsoptionen verwalten.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 8a13 13 0 0 1 18 0M6 11a9 9 0 0 1 12 0m-9 3a5 5 0 0 1 6 0m-3 4h.01"/></svg></div>
+            <h3>Netzwerk</h3>
+            <p>Optionen für DNS, Verbindungen und Netzwerkverhalten – mit Hinweisen bei Einstellungen, die Funktionen beeinflussen können.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 4v6m10-6v6M5 11h14l-1 9H6l-1-9Z"/><path d="m9 15 2 2 4-4"/></svg></div>
+            <h3>Bereinigung</h3>
+            <p>Temporäre Dateien und Papierkorb verwalten sowie ausgewählte Vorschläge und überflüssige Inhalte reduzieren.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Datenschutz & Werbung</h3>
+            <p>Diagnosedaten, Aktivitätsverlauf, Werbehinweise und weitere Windows-Datenschutzoptionen einstellen.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 9h4m-4 4h10"/></svg></div>
+            <h3>System & Grafik</h3>
+            <p>Windows-Systemoptionen und Grafik-Einstellungen wie Auflösung, Bildwiederholrate, Farbsättigung und HDR verwalten.</p>
+          </article>
+        </div>
+        <div class="notice">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
+          <div><strong>Hinweis:</strong> Einige Tweaks benötigen Administratorrechte oder einen Neustart. Manche Änderungen können Windows-Funktionen beeinflussen. Lies die jeweilige Beschreibung und aktiviere Optionen einzeln.</div>
+        </div>
+      </section>
+
+      <div class="bottom-cta" id="download">
+        <div class="kicker">Bereit für dein Setup?</div>
+        <h2>Hol dir Veco Tweaks.</h2>
+        <p>Lade das ZIP-Paket herunter, entpacke es und starte anschließend die Datei <strong>Installieren.bat</strong>.</p>
+        <a class="download" href="VecoTweaks.zip" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          APP JETZT HERUNTERLADEN
+        </a>
+      </div>
+    </main>
+
+    <footer id="socials">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#top"><img src="VecoBlitz.ico" alt="" onerror="this.style.display='none'"><span>veco<span style="color:#83cfff">.</span></span></a>
+          <p class="footer-copy">Veco Tweaks – Windows-Einstellungen übersichtlich an einem Ort.</p>
+        </div>
+        <div class="social-area">
+          <h3>FOLGE UNS</h3>
+          <div class="socials">
+            <a class="social-link" href="https://www.tiktok.com/@vexo219" target="_blank" rel="noopener noreferrer">Vexo · TikTok<small>@vexo219 ↗</small></a>
+            <a class="social-link" href="https://www.twitch.tv/vexofn14" target="_blank" rel="noopener noreferrer">Vexo · Twitch<small>vexofn14 ↗</small></a>
+            <a class="social-link" href="https://www.tiktok.com/@c00k11efnr" target="_blank" rel="noopener noreferrer">Cookiie · TikTok<small>@c00k11efnr ↗</small></a>
+            <a class="social-link" href="https://www.twitch.tv/c00kiie0x" target="_blank" rel="noopener noreferrer">Cookiie · Twitch<small>c00kiie0x ↗</small></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright"><span>© <span id="year">2026</span> Veco Tweaks</span><a href="#top">Zurück nach oben ↑</a></div>
+    </footer>
+  </div>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
